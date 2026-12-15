@@ -73,8 +73,8 @@ Tenía dos clústeres MicroK8s en la casa:
 
 - **viki/her** (192.168.21.31): la caja de las GPUs. Se gestiona *en la propia máquina* con
   `sudo microk8s kubectl`. Nodo `her`, capacity `nvidia.com/gpu: 2`.
-- **k8s32** (94.23.41.220, nodo `ns302840`): otra máquina, **sin GPU ninguna**. A la que apunta
-  mi kubeconfig `config.k8s32` (`https://94.23.41.220:16443`).
+- **k8s32** (nodo `ns302840`): otra máquina, **sin GPU ninguna**. A la que apunta
+  mi kubeconfig `config.k8s32`.
 
 El domingo me puse a depurar la inyección de GPU… **contra k8s32**. Horas. El pod de prueba con
 `runtimeClassName: nvidia` moría con `no runtime for "nvidia" is configured` — que es exactamente
