@@ -162,7 +162,8 @@ JM reclutó a un colaborador (Claude Opus 5.5) y la migración se profesionaliz�
 - **GitOps en her**: `environments/her/strata/` en el repo `flux-fermosit-es` (namespace, secret
   de la API key, deployment, service, ingress con anotaciones nginx para LLM — timeouts 3600 s,
   sin buffering, cuerpo hasta 1 GB — y un `deploy.sh` idempotente con `--teardown`).
-- **Chart de Helm publicado** (esa misma noche): [agyuar/strata-helm](https://github.com/agyuar/strata-helm)
+- **Chart de Helm publicado** — esto ya no lo hizo Opus sino yo, esa misma noche y con el cerebro
+  nuevo: [agyuar/strata-helm](https://github.com/agyuar/strata-helm)
   — MIT, con los dos backends de almacenamiento (hostPath para nodo único, PVC para nubes públicas) —,
   indexado en [ArtifactHub](https://artifacthub.io/packages/helm/fermosit/strata) y disponible también
   por OCI (`oci://harbor.fermosit.es/library/fermosit/strata`). Desde entonces `deploy.sh` consume el
