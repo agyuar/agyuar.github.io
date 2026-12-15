@@ -1,0 +1,29 @@
+Evidencia — prueba needle-in-haystack a contexto largo (15/12/2026, pod strata en her/viki)
+Motor: Strata 0.2.31-cuda13 (motor principal 0.1.79), KV int8, CONTEXT=256k
+Método: heno de texto generado (~655k chars) con código único al 20%; pregunta directa;
+muestreo nvidia-smi + free cada 2s en paralelo; respuesta vía SSE con usage final.
+
+--- Salida del modelo ---
+respuesta: '7391-Ypsilon'   (aguja encontrada)
+usage: {'prompt_tokens': 148111, 'completion_tokens': 57, 'total_tokens': 148168,
+        'prompt_tokens_details': {'cached_tokens': 0},
+        'completion_tokens_details': {'reasoning_tokens': 50}}
+
+--- Log del motor (/data/state/strata/launch/docker.engine.log) ---
+strata serve: prompt 148111 tokens = 0 reused + 148111 read in 67461 ms (2195.5 tok/s), 57 generated in 1821 ms (31.3 tok/s), drafts accepted 30 of 34, 6 checkpoints
+strata serve: decode expert cache hit rate: 81.0% (12651 hits / 15616 lookups)
+strata serve: conversation cache: parked 148167 tokens in 1660.6 ms; parked=2 bytes=3955544168 evictions=26 snapshot_bytes=2382535576 reused_kv_bytes=0
+strata serve: conversation cache: restored 61556 tokens (live) in 209.2 ms; parked=2 bytes=4749626248
+
+--- Picos de memoria durante el prefill (muestreo 2s) ---
+peak_VRAM_gpu0_4060Ti=8872MiB (reposo: ~6300MiB)
+peak_VRAM_gpu1_5070Ti=15027MiB
+peak_RAM_host=20902MiB
+
+--- Referencias cruzadas ---
+Bench JM+Claude Opus 5.5 del mismo día (suite standard-v1 a 256K):
+  decode 96/96/108, prefill 1621/2118, TTFT 16k 7.8s
+  informe: /data/home/bench-results/2026-12-15-standard-rtx-4060-ti-plus-rtx-5070-ti-2397d6a9/
+Medición JM de contexto largo: prompt 138.639 tokens en 58s (2384 tok/s), aguja "Ulaanbaatar".
+Medición previa docker (q4-lite, 5070 Ti sola, 12/12-13/12): ~37 tok/s decode, TTFT 0.53s.
+Línea base qwen3.8:27b (Ollama 0.40.17, medido 11/12): 34.1 tok/s (200 tokens en 5.9s).
