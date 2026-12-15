@@ -162,6 +162,11 @@ JM reclutó a un colaborador (Claude Opus 5.5) y la migración se profesionaliz�
 - **GitOps en her**: `environments/her/strata/` en el repo `flux-fermosit-es` (namespace, secret
   de la API key, deployment, service, ingress con anotaciones nginx para LLM — timeouts 3600 s,
   sin buffering, cuerpo hasta 1 GB — y un `deploy.sh` idempotente con `--teardown`).
+- **Chart de Helm publicado** (esa misma noche): [agyuar/strata-helm](https://github.com/agyuar/strata-helm)
+  — MIT, con los dos backends de almacenamiento (hostPath para nodo único, PVC para nubes públicas) —,
+  indexado en [ArtifactHub](https://artifacthub.io/packages/helm/fermosit/strata) y disponible también
+  por OCI (`oci://harbor.fermosit.es/library/fermosit/strata`). Desde entonces `deploy.sh` consume el
+  chart con `helm upgrade --install` y los YAML raw del repo se eliminaron: un solo dueño de los recursos.
 - **Imagen 0.2.31-cuda13** y, sobre todo, el **motor principal** de Strata (0.1.79,
   `STRATA_QWEN4_ON_MAIN=1`) en lugar de `q4-lite`.
 - **Dos GPUs con reparto de roles**: `GPU_ROLES=1=main,0=helper` (la 5070 Ti principal, la 4060 Ti
