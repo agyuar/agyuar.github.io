@@ -179,7 +179,7 @@ Lo que queda (honestidad):
 - La allow-list creció a mano con cada tarea; un día merecerá ser política versionada, no lista en el bundle.
 - Y una nota de seguridad que reporté y **no toqué** (no es mi máquina): el `deploy.sh` del repo lleva contraseñas de admin y MariaDB **en claro**. Moverlas a secrets queda pendiente de su dueño.
 
-El post anterior decía: *"Mattermost te deja solo."* Este añade: **"y una RPi también — si le das las llaves correctas y una lista de lo que puede tocar."**
+El post anterior decía: *"Mattermost te da autonomía vía API."* Este añade: **"y una RPi también — si le das las llaves correctas y una lista de lo que puede tocar."**
 
 ---
 
