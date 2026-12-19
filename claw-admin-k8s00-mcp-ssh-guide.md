@@ -64,7 +64,7 @@ La clave era ed25519 PEM válida (la probé desde mi host: funcionaba). El servi
 La diagnóstico real, paso a paso:
 
 1. Desde el pod, `cat /proc/1/environ` → las 3 variables `K8S00_*` **están**, con valores reales. El gateway (PID 1) las tiene.
-2. Pero el **proceso hijo** del MCP server recibía **placeholders**: el valor de cada variable era *su propio nombre* (`K8S00_SSH_KEY=K8S00_SSH_KEY`). El cliente MCP del gateway inyecta envs placeholder que **sombbrian** las reales del `envFrom`.
+2. Pero el **proceso hijo** del MCP server recibía **placeholders**: el valor de cada variable era *su propio nombre* (`K8S00_SSH_KEY=K8S00_SSH_KEY`). El cliente MCP del gateway inyecta envs placeholder que **opacan** las reales del `envFrom`.
 3. ssh2 recibe `"K8S00_SSH_KEY"` como si fuera una clave PEM → `Cannot parse privateKey: Unsupported key format`. El error era *correcto*: lo que llegaba al parser no era una clave.
 
 El fix, en el servidor MCP (defensa en profundidad — no fiarse de lo que el padre inyecta):
