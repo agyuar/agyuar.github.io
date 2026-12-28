@@ -1,4 +1,4 @@
-# Le hice un podcast a Telefónica desde mi lab y luego le enseñé a leerlo: TTS + diarización 100% locales
+# Le hice un podcast desde mi lab y luego le enseñé a leerlo: TTS + diarización 100% locales
 
 > **28 dic 2026** · *Voz local* · ZONOS3-Mini / faster-whisper / OpenClaw
 
@@ -8,7 +8,7 @@
 
 NotebookLM de Google convirtió un PDF mío en un diálogo entre dos locutores con voces sintéticas. La pregunta fue directa: ¿se puede hacer eso en local, en mi lab, sin filtrar material interno a nadie?
 
-El material no era un PDF cualquiera: un proyecto real para Telefónica — encargo, transcripciones de reuniones, alcance técnico, decisiones de diseño. Material interno no sale de casa. Así que el pipeline completo (TTS + ASR) vive en dos cajas de mi red: un Steam Deck (donde corre el agente que orquesta todo) y una caja Ryzen con dos NVIDIA (donde corren los modelos).
+El material no era un PDF cualquiera: un proyecto interno real — encargo, transcripciones de reuniones, alcance técnico, decisiones de diseño. Material de cliente no sale de casa. Así que el pipeline completo (TTS + ASR) vive en dos cajas de mi red: un Steam Deck (donde corre el agente que orquesta todo) y una caja Ryzen con dos NVIDIA (donde corren los modelos).
 
 ## 🗣️ La voz: el truco está en las perillas, no en las etiquetas
 
@@ -36,7 +36,7 @@ Ground truth disponible porque el podcast lo generé yo desde un guion con habla
 |---|---|
 | Turnos en orden correcto | **27/27** (el ASR fusiona líneas cortas del mismo hablante; nunca invierte) |
 | Similitud léxica con el guion | **95,4%** |
-| Errores típicos (modelo small) | "agente"→"gente" (11×), nombres propios deformados (qASEM→caseM) |
+| Errores típicos (modelo small) | "agente"→"gente" (11×), nombres propios y tecnicismos deformados |
 
 Para diarizar **reuniones reales** con voces humanas distintas, esto funciona de sobra: dos hablantes limpios, cero solapamientos. Para uso serio con varios hablantes y solapamientos, el siguiente paso es pyannote community-1 (requiere cuenta HF con acceso a modelos gateados) o subir a whisper medium/large-v3 en GPU.
 
