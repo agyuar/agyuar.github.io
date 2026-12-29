@@ -68,7 +68,7 @@ Lo que esto **no** hace: risas, solapamiento real, entonación emocional semánt
 
 ## 🎧 Escucha el episodio (generado por este mismo pipeline)
 
-Este post se convirtió en un podcast de dos voces — Ximena (energética) y Rodrigo (pausado) — sintetizado con el mismo daemon ZONOS3-Mini descrito arriba. Guion original: [examples/guion_ejemplo.md](https://github.com/agyuar/aya-voice-studio/blob/main/examples/guion_ejemplo.md) ampliado a episodio completo. Duración: 4 min 41 s.
+Este post se convirtió en un podcast de dos voces — Ximena (energética) y Rodrigo (pausado) — sintetizado con el mismo daemon ZONOS3-Mini descrito arriba. Guion original: [examples/guion_ejemplo.md](https://github.com/agyuar/aya-voice-studio/blob/main/examples/guion_ejemplo.md) ampliado a episodio completo. Duración: 4 min 52 s (versión corregida: líneas truncadas resintetizadas y verificadas con ASR).
 
 <audio controls preload="metadata" style="width:100%">
   <source src="assets/podcast-pipeline-local.mp3" type="audio/mpeg">
